@@ -27,22 +27,29 @@
     transition:background .25s;
   }
   button{font:inherit; cursor:pointer; min-height:36px;}
-  .wrap{max-width:560px; margin:0 auto; padding:18px 16px 8px;}
+  .wrap{max-width:560px; margin:0 auto; padding:26px 16px 8px;}
 
   .byline{
-    text-align:right; margin:0 2px 8px; color:var(--sub);
+    text-align:right; margin:0 2px 10px; color:var(--sub);
     font-size:calc(12.5px * var(--fs)); font-weight:600; letter-spacing:.02em;
   }
-  header{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
-  .sprout{width:44px;height:44px;border-radius:13px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;}
-  h1{font-size:calc(23px * var(--fs)); margin:0; letter-spacing:-.02em;}
-  .head-btns{margin-left:auto; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; align-items:center;}
+  header{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
+  .sprout{width:40px;height:40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;}
+  h1{font-size:calc(23px * var(--fs)); margin:0; letter-spacing:-.02em; line-height:1.25; white-space:nowrap;}
+  .head-btns{margin-left:auto; display:flex; flex-wrap:nowrap; justify-content:flex-end; gap:5px; align-items:center;}
   .head-btns button{
-    border:1px solid var(--line); background:var(--card); color:var(--ink);
-    border-radius:999px; padding:6px 12px; font-weight:700;
+    border:1px solid color-mix(in srgb, var(--line) 72%, transparent);
+    background:color-mix(in srgb, var(--card) 82%, transparent); color:var(--ink);
+    border-radius:999px; padding:4px 10px; font-weight:700; min-height:31px;
+    font-size:calc(13px * var(--fs)); line-height:1.2; white-space:nowrap;
   }
-  .head-btns .small{font-size:calc(13px * var(--fs));}
-  .head-btns .big{font-size:calc(16px * var(--fs));}
+  .head-btns .small,
+  .head-btns .big{
+    width:31px; height:31px; padding:0; border-radius:50%; flex:none;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .head-btns .small{font-size:calc(12px * var(--fs));}
+  .head-btns .big{width:34px; font-size:calc(13px * var(--fs));}
   .save-note{margin:8px 2px 0; color:var(--sub); font-size:calc(13.5px * var(--fs)); font-weight:600;}
 
   .date-row{margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px;}
