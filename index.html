@@ -80,12 +80,12 @@
   .med .icon{font-size:30px; line-height:1;}
   .med .name{font-size:calc(19px * var(--fs)); font-weight:800; margin-top:6px; word-break:keep-all;}
   .med .time{color:var(--sub); font-weight:700; font-size:calc(14px * var(--fs));}
-  .med .desc{color:var(--sub); font-size:calc(13.5px * var(--fs)); word-break:keep-all;}
+  .med .desc{color:var(--sub); font-size:calc(13.5px * var(--fs)); word-break:keep-all; min-height:2.7em;}
   .badge{
     align-self:flex-start; margin-top:6px; background:var(--warn-bg); color:var(--warn-ink);
     font-size:calc(12.5px * var(--fs)); font-weight:800; border-radius:999px; padding:3px 9px;
   }
-  .badge[hidden]{display:none;}
+  .badge[hidden]{display:block; visibility:hidden;}
   .take{
     margin-top:auto; padding-top:12px;
   }
@@ -272,7 +272,7 @@
     {id:"lavender", name:"포근한 라벤더", dot:"#c9b8e8"},
     {id:"stone",  name:"스톤 & 라벤더", dot:"#b9bce0"},
     {id:"milktea",name:"밀크티 & 플럼", dot:"#d9b3c4"},
-    {id:"white",  name:"화이트 미니멀", dot:"#ffffff"}
+    {id:"white",  name:"화이트 미니멀", dot:"#e6e0f2"}
   ];
   var SLOTS = [
     {id:"morning", icon:"☀️", defName:"아침 약", desc:"식전·식후 잊지 말고 챙기세요"},
