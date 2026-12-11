@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#6d5a9e">
+<link rel="icon" type="image/png" href="https://vivida2026.github.io/haru-chaenggim/icon-192.png">
+<link rel="apple-touch-icon" href="https://vivida2026.github.io/haru-chaenggim/icon-180.png">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%ED%95%98%EB%A3%A8%EC%B1%99%EA%B9%80%22%2C%22short_name%22%3A%22%ED%95%98%EB%A3%A8%EC%B1%99%EA%B9%80%22%2C%22start_url%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fharu-chaenggim%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fharu-chaenggim%2F%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%236d5a9e%22%2C%22background_color%22%3A%22%23f2edf8%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fharu-chaenggim%2Ficon-192.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fharu-chaenggim%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fharu-chaenggim%2Fmed-icon.svg%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
 <title>하루챙김</title>
 <style>
   :root{
@@ -515,7 +518,7 @@
     }
   }
   $("shareBtn").addEventListener("click", function(){
-    var url = window.location.href;
+    var url = "https://vivida2026.github.io/haru-chaenggim/";
     if(navigator.share){
       navigator.share({title:"하루챙김", text:"하루챙김", url:url}).catch(function(err){
         if(err && err.name === "AbortError") return;
