@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#6d5a9e"/>
+  <circle cx="256" cy="256" r="208" fill="#f2edf8"/>
+  <!-- capsule pill -->
+  <g transform="rotate(-32 256 250)">
+    <rect x="126" y="200" width="260" height="100" rx="50" fill="#ffffff"/>
+    <path d="M256 200 H336 A50 50 0 0 1 336 300 H256 Z" fill="#6d5a9e"/>
+    <rect x="126" y="200" width="260" height="100" rx="50" fill="none" stroke="#e7def5" stroke-width="6"/>
+  </g>
+  <!-- small round pills -->
+  <circle cx="176" cy="382" r="30" fill="#ffffff" stroke="#e7def5" stroke-width="5"/>
+  <rect x="164" y="379" width="24" height="6" rx="3" fill="#d9cfee"/>
+  <circle cx="336" cy="382" r="30" fill="#b7a3d9"/>
+  <rect x="324" y="379" width="24" height="6" rx="3" fill="#8f76b8"/>
+</svg>
