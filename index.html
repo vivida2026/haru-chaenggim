@@ -129,6 +129,9 @@
   .kcal-row{display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:calc(14.5px * var(--fs));}
   .kcal-row input{width:110px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
     color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:8px 10px; text-align:right;}
+  .health-row{display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:calc(14.5px * var(--fs)); flex-wrap:wrap;}
+  .health-row input{width:90px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
+    color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:8px 10px; text-align:right;}
   .hist-card{background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:14px; margin-top:12px;}
   .hist-date{font-weight:800; font-size:calc(15.5px * var(--fs)); margin:0 0 6px;}
   .hist-line{font-size:calc(14.5px * var(--fs)); margin:3px 0; color:var(--ink);}
@@ -224,6 +227,14 @@
     <section class="meds" id="medCards"></section>
 
     <section class="card">
+      <h2>🩸 오늘 혈당·혈압</h2>
+      <p class="sub">적으면 바로 저장돼요</p>
+      <div class="health-row"><label>혈당 <input type="number" inputmode="numeric" min="0" id="healthSugar" placeholder="0" aria-label="혈당"> mg/dL</label></div>
+      <div class="health-row"><label>혈압 <input type="number" inputmode="numeric" min="0" id="healthSys" placeholder="최고" aria-label="혈압 최고"> / <input type="number" inputmode="numeric" min="0" id="healthDia" placeholder="최저" aria-label="혈압 최저"> mmHg</label></div>
+      <div id="healthHistory"></div>
+    </section>
+
+    <section class="card">
       <h2>최근 7일 기록</h2>
       <p class="sub">동그라미를 누르면 복용 기록을 바꿀 수 있어요</p>
       <div class="grid" id="weekGrid"></div>
@@ -301,7 +312,7 @@
 
   function defaults(){
     return {
-      records:{}, meals:{},
+      records:{}, meals:{}, health:{},
       settings:{morningName:"", morningTime:"07:30", eveningName:"", eveningTime:"19:30"},
       theme:"lavender", fontStep:1
     };
@@ -311,7 +322,7 @@
       var raw = localStorage.getItem(KEY);
       if(!raw) return defaults();
       var d = JSON.parse(raw), base = defaults();
-      d.records = d.records || {}; d.meals = d.meals || {};
+      d.records = d.records || {}; d.meals = d.meals || {}; d.health = d.health || {};
       d.settings = Object.assign(base.settings, d.settings || {});
       if(!THEMES.some(function(t){return t.id===d.theme;})) d.theme = "lavender";
       if(typeof d.fontStep!=="number") d.fontStep = 1;
@@ -453,6 +464,39 @@
     Object.assign(state.meals[dateKey][mealId], patch);
     save();
   }
+  function healthOf(dateKey){
+    return state.health[dateKey] || {sugar:"", sys:"", dia:""};
+  }
+  function renderHealthHistory(tk){
+    var dates = Object.keys(state.health).filter(function(d){ return d !== tk; }).sort().reverse();
+    var lines = [];
+    dates.forEach(function(d){
+      var h = healthOf(d), parts = [];
+      if(h.sugar) parts.push("혈당 " + h.sugar);
+      if(h.sys || h.dia) parts.push("혈압 " + (h.sys || "-") + "/" + (h.dia || "-"));
+      if(!parts.length) return;
+      var p = d.split("-"), dt = new Date(+p[0], +p[1]-1, +p[2]);
+      lines.push('<p class="hist-line"><b>' + (+p[1]) + '월 ' + (+p[2]) + '일 ' + DOW[dt.getDay()] + '요일</b> ' + parts.join(" · ") + '</p>');
+    });
+    $("healthHistory").innerHTML = lines.length
+      ? '<p class="hist-date" style="margin-top:14px;">지난 기록</p>' + lines.join("")
+      : '';
+  }
+  function renderHealth(){
+    var tk = todayKey(), h = healthOf(tk);
+    $("healthSugar").value = h.sugar || "";
+    $("healthSys").value = h.sys || "";
+    $("healthDia").value = h.dia || "";
+    renderHealthHistory(tk);
+  }
+  ["healthSugar","healthSys","healthDia"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      var tk = todayKey();
+      state.health[tk] = {sugar:$("healthSugar").value, sys:$("healthSys").value, dia:$("healthDia").value};
+      save();
+      renderHealthHistory(tk);
+    });
+  });
   function updateKcalTotal(tk){
     var total = 0, any = false;
     MEALS.forEach(function(meal){
@@ -601,7 +645,7 @@
     $("tabMeal").hidden = which !== "meal";
     $("tabBtnMed").setAttribute("aria-selected", which==="med");
     $("tabBtnMeal").setAttribute("aria-selected", which==="meal");
-    if(which==="meal") renderMeals(); else renderMeds();
+    if(which==="meal") renderMeals(); else { renderMeds(); renderHealth(); }
     window.scrollTo(0,0);
   }
   $("tabBtnMed").addEventListener("click", function(){ showTab("med"); });
@@ -628,7 +672,7 @@
   document.documentElement.setAttribute("data-theme", state.theme);
   applyFont();
   renderThemes();
-  renderMeds();
+  showTab("med");
   setInterval(function(){ if(!$("tabMed").hidden) renderMeds(); }, 60000);
 })();
 </script>
