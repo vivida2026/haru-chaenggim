@@ -378,8 +378,6 @@
       return '<button type="button" data-theme="'+t.id+'" aria-pressed="'+(state.theme===t.id)+'">'+
         '<span class="dot" style="background:'+t.dot+'"></span>'+t.name+'</button>';
     }).join("");
-    updateKcalTotal(tk);
-    renderMealHistory(tk);
     Array.prototype.forEach.call($("themes").children, function(btn){
       btn.addEventListener("click", function(){
         state.theme = btn.getAttribute("data-theme");
@@ -589,6 +587,8 @@
         renderMeals();
       });
     });
+    updateKcalTotal(tk);
+    renderMealHistory(tk);
   }
 
   function applyFont(){
