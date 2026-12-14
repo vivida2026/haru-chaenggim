@@ -129,6 +129,12 @@
   .kcal-row{display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:calc(14.5px * var(--fs));}
   .kcal-row input{width:110px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
     color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:8px 10px; text-align:right;}
+  .hist-card{background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:14px; margin-top:12px;}
+  .hist-date{font-weight:800; font-size:calc(15.5px * var(--fs)); margin:0 0 6px;}
+  .hist-line{font-size:calc(14.5px * var(--fs)); margin:3px 0; color:var(--ink);}
+  .hist-line b{color:var(--accent);}
+  .hist-total{font-weight:800; margin-top:8px; font-size:calc(14.5px * var(--fs));}
+  .hist-empty{color:var(--sub); font-weight:600; font-size:calc(13.5px * var(--fs)); margin:6px 2px;}
   .kcal-total{background:var(--soft); border-radius:14px; padding:12px 14px; margin:10px 0 2px;
     font-weight:800; font-size:calc(16px * var(--fs)); text-align:center;}
   .photo-row{display:flex; gap:10px; align-items:center; margin-top:10px;}
@@ -234,6 +240,8 @@
     <p class="sub">적으면 바로 저장돼요</p>
     <p class="kcal-total" id="kcalTotal"></p>
     <div id="mealCards"></div>
+    <h2>🗓️ 지난 식단 기록</h2>
+    <div id="mealHistory"></div>
   </main>
 </div>
 
@@ -360,6 +368,7 @@
         '<span class="dot" style="background:'+t.dot+'"></span>'+t.name+'</button>';
     }).join("");
     updateKcalTotal(tk);
+    renderMealHistory(tk);
     Array.prototype.forEach.call($("themes").children, function(btn){
       btn.addEventListener("click", function(){
         state.theme = btn.getAttribute("data-theme");
@@ -453,6 +462,33 @@
     $("kcalTotal").textContent = any
       ? "오늘 총 " + total.toLocaleString() + " kcal"
       : "오늘 총 0 kcal · 칼로리를 적으면 합계가 나와요";
+  }
+  function renderMealHistory(tk){
+    var dates = Object.keys(state.meals).filter(function(d){ return d !== tk; }).sort().reverse();
+    var cards = [];
+    dates.forEach(function(d){
+      var lines = [], total = 0, anyKcal = false;
+      MEALS.forEach(function(meal){
+        var m = mealOf(d, meal.id);
+        var kcal = parseFloat(m.kcal);
+        var hasKcal = !isNaN(kcal) && kcal > 0;
+        if(hasKcal){ total += kcal; anyKcal = true; }
+        if(m.memo || m.photo || hasKcal){
+          lines.push('<p class="hist-line"><b>'+meal.icon+' '+meal.name+'</b> '+
+            esc(m.memo || (m.photo ? "사진 기록" : ""))+
+            (hasKcal ? ' · '+kcal.toLocaleString()+' kcal' : '')+'</p>');
+        }
+      });
+      if(!lines.length) return;
+      var p = d.split("-"), dt = new Date(+p[0], +p[1]-1, +p[2]);
+      cards.push('<section class="hist-card">'+
+        '<p class="hist-date">'+(+p[1])+'월 '+(+p[2])+'일 '+DOW[dt.getDay()]+'요일</p>'+
+        lines.join("")+
+        (anyKcal ? '<p class="hist-total">총 '+total.toLocaleString()+' kcal</p>' : '')+
+        '</section>');
+    });
+    $("mealHistory").innerHTML = cards.length ? cards.join("")
+      : '<p class="hist-empty">아직 지난 기록이 없어요. 오늘부터 쌓여요.</p>';
   }
   function renderMeals(){
     var now = new Date(), tk = todayKey();
