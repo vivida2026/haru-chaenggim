@@ -126,6 +126,11 @@
     color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:10px 12px; resize:vertical; min-height:52px;
   }
   .meal-card textarea::placeholder{color:var(--sub);}
+  .kcal-row{display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:calc(14.5px * var(--fs));}
+  .kcal-row input{width:110px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
+    color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:8px 10px; text-align:right;}
+  .kcal-total{background:var(--soft); border-radius:14px; padding:12px 14px; margin:10px 0 2px;
+    font-weight:800; font-size:calc(16px * var(--fs)); text-align:center;}
   .photo-row{display:flex; gap:10px; align-items:center; margin-top:10px;}
   .photo-row img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line);}
   .photo-btn{
@@ -227,6 +232,7 @@
     <h2>🍽️ 오늘 식단</h2>
     <p class="sub" id="mealDate"></p>
     <p class="sub">적으면 바로 저장돼요</p>
+    <p class="kcal-total" id="kcalTotal"></p>
     <div id="mealCards"></div>
   </main>
 </div>
@@ -353,6 +359,7 @@
       return '<button type="button" data-theme="'+t.id+'" aria-pressed="'+(state.theme===t.id)+'">'+
         '<span class="dot" style="background:'+t.dot+'"></span>'+t.name+'</button>';
     }).join("");
+    updateKcalTotal(tk);
     Array.prototype.forEach.call($("themes").children, function(btn){
       btn.addEventListener("click", function(){
         state.theme = btn.getAttribute("data-theme");
@@ -428,14 +435,24 @@
 
   function mealOf(dateKey, mealId){
     var day = state.meals[dateKey];
-    return (day && day[mealId]) || {memo:"", photo:""};
+    return (day && day[mealId]) || {memo:"", photo:"", kcal:""};
   }
   function setMeal(dateKey, mealId, patch){
     if(!state.meals[dateKey]) state.meals[dateKey] = {};
     var cur = mealOf(dateKey, mealId);
-    state.meals[dateKey][mealId] = {memo:cur.memo, photo:cur.photo};
+    state.meals[dateKey][mealId] = {memo:cur.memo, photo:cur.photo, kcal:cur.kcal || ""};
     Object.assign(state.meals[dateKey][mealId], patch);
     save();
+  }
+  function updateKcalTotal(tk){
+    var total = 0, any = false;
+    MEALS.forEach(function(meal){
+      var v = parseFloat(mealOf(tk, meal.id).kcal);
+      if(!isNaN(v) && v > 0){ total += v; any = true; }
+    });
+    $("kcalTotal").textContent = any
+      ? "오늘 총 " + total.toLocaleString() + " kcal"
+      : "오늘 총 0 kcal · 칼로리를 적으면 합계가 나와요";
   }
   function renderMeals(){
     var now = new Date(), tk = todayKey();
@@ -446,6 +463,7 @@
       return '<section class="meal-card">'+
         '<h3>'+meal.icon+' '+meal.name+'</h3>'+
         '<textarea data-meal="'+meal.id+'" placeholder="'+meal.ph+'" aria-label="'+meal.name+' 식단 메모">'+esc(m.memo)+'</textarea>'+
+        '<div class="kcal-row"><label>칼로리 <input type="number" inputmode="numeric" min="0" data-kcal="'+meal.id+'" value="'+esc(m.kcal || "")+'" placeholder="0" aria-label="'+meal.name+' 칼로리"> kcal</label></div>'+
         '<div class="photo-row">'+
           (m.photo ? '<img src="'+m.photo+'" alt="'+meal.name+' 식단 사진">' : '')+
           '<label class="photo-btn">📷 '+(m.photo?"사진 바꾸기":"사진 넣기")+
@@ -458,6 +476,12 @@
     Array.prototype.forEach.call($("mealCards").querySelectorAll("textarea"), function(ta){
       ta.addEventListener("input", function(){
         setMeal(tk, ta.getAttribute("data-meal"), {memo:ta.value});
+      });
+    });
+    Array.prototype.forEach.call($("mealCards").querySelectorAll("[data-kcal]"), function(inp){
+      inp.addEventListener("input", function(){
+        setMeal(tk, inp.getAttribute("data-kcal"), {kcal:inp.value});
+        updateKcalTotal(tk);
       });
     });
     Array.prototype.forEach.call($("mealCards").querySelectorAll("input[type=file]"), function(input){
