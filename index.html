@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="lavender">
+<html lang="ko" data-theme="white">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,7 +54,7 @@
 
   .date-row{margin-top:14px; display:flex; flex-direction:column; align-items:flex-start; gap:8px;}
   .today{font-size:calc(15px * var(--fs)); font-weight:800;}
-  .themes{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; width:100%; margin-left:0;}
+  .themes{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; width:100%; margin-left:0;}
   .themes button{
     border:1.5px solid var(--line); background:var(--card); color:var(--sub);
     border-radius:999px; padding:4px 2px; font-size:calc(10.5px * var(--fs)); font-weight:700;
@@ -293,7 +293,6 @@
   var KEY = "harucaenggim-v1";
   var THEMES = [
     {id:"lavender", name:"포근한 라벤더", dot:"#c9b8e8"},
-    {id:"stone",  name:"스톤 & 라벤더", dot:"#b9bce0"},
     {id:"milktea",name:"밀크티 & 플럼", dot:"#d9b3c4"},
     {id:"white",  name:"화이트 미니멀", dot:"#e6e0f2"}
   ];
@@ -312,7 +311,7 @@
     return {
       records:{}, meals:{}, health:{},
       settings:{morningName:"", morningTime:"07:30", eveningName:"", eveningTime:"19:30"},
-      theme:"lavender", fontStep:1
+      theme:"white", fontStep:1
     };
   }
   function load(){
@@ -322,7 +321,7 @@
       var d = JSON.parse(raw), base = defaults();
       d.records = d.records || {}; d.meals = d.meals || {}; d.health = d.health || {};
       d.settings = Object.assign(base.settings, d.settings || {});
-      if(!THEMES.some(function(t){return t.id===d.theme;})) d.theme = "lavender";
+      if(!THEMES.some(function(t){return t.id===d.theme;})) d.theme = "white";
       if(typeof d.fontStep!=="number") d.fontStep = 1;
       return d;
     }catch(e){ return defaults(); }
