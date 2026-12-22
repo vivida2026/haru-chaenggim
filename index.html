@@ -117,17 +117,17 @@
   .legend .mark.off{border:2px solid var(--line);}
 
   /* 식단 */
-  .meal h2{font-size:calc(19px * var(--fs)); margin:18px 2px 2px;}
+  .meal h2{font-size:calc(16px * var(--fs)); margin:10px 2px 2px;}
   .meal .sub{color:var(--sub); font-weight:600; font-size:calc(13.5px * var(--fs)); margin:0 2px 6px;}
-  .meal-card{background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:14px; margin-top:12px;}
-  .meal-card h3{margin:0 0 8px; font-size:calc(16.5px * var(--fs));}
+  .meal-card{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:9px 11px; margin-top:8px;}
+  .meal-card h3{margin:0 0 4px; font-size:calc(14.5px * var(--fs));}
   .meal-card textarea{
     width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
-    color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:10px 12px; resize:vertical; min-height:52px;
+    color:var(--ink); font:inherit; font-size:calc(13.5px * var(--fs)); padding:7px 9px; resize:vertical; min-height:36px;
   }
   .meal-card textarea::placeholder{color:var(--sub);}
-  .kcal-row{display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:calc(14.5px * var(--fs));}
-  .kcal-row input{width:110px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
+  .kcal-row{display:inline-flex; align-items:center; gap:5px; margin-top:6px; font-weight:700; font-size:calc(12.5px * var(--fs));}
+  .kcal-row input{width:70px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
     color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:8px 10px; text-align:right;}
   .health-row{display:flex; align-items:center; gap:6px; margin-top:6px; font-weight:700; font-size:calc(12.5px * var(--fs)); flex-wrap:nowrap; white-space:nowrap;}
   .health-row input{width:52px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
@@ -138,10 +138,10 @@
   .hist-line b{color:var(--accent);}
   .hist-total{font-weight:800; margin-top:8px; font-size:calc(14.5px * var(--fs));}
   .hist-empty{color:var(--sub); font-weight:600; font-size:calc(13.5px * var(--fs)); margin:6px 2px;}
-  .kcal-total{background:var(--soft); border-radius:14px; padding:12px 14px; margin:10px 0 2px;
-    font-weight:800; font-size:calc(16px * var(--fs)); text-align:center;}
-  .photo-row{display:flex; gap:10px; align-items:center; margin-top:10px;}
-  .photo-row img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line);}
+  .kcal-total{background:var(--soft); border-radius:12px; padding:7px 10px; margin:6px 0 2px;
+    font-weight:800; font-size:calc(14px * var(--fs)); text-align:center;}
+  .photo-row{display:inline-flex; gap:8px; align-items:center; margin-top:6px; margin-left:10px;}
+  .photo-row img{width:44px;height:44px;object-fit:cover;border-radius:12px;border:1px solid var(--line);}
   .photo-btn{
     border:1.5px solid var(--accent); color:var(--accent); background:transparent;
     border-radius:999px; padding:7px 14px; font-weight:800; font-size:calc(13.5px * var(--fs));
@@ -246,7 +246,6 @@
   <main id="tabMeal" class="meal" hidden>
     <h2>🍽️ 오늘 식단</h2>
     <p class="sub" id="mealDate"></p>
-    <p class="sub">적으면 바로 저장돼요</p>
     <p class="kcal-total" id="kcalTotal"></p>
     <div id="mealCards"></div>
     <h2>🗓️ 지난 식단 기록</h2>
