@@ -129,8 +129,8 @@
   .kcal-row{display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:calc(14.5px * var(--fs));}
   .kcal-row input{width:110px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
     color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:8px 10px; text-align:right;}
-  .health-row{display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:calc(14.5px * var(--fs)); flex-wrap:wrap;}
-  .health-row input{width:90px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
+  .health-row{display:flex; align-items:center; gap:6px; margin-top:6px; font-weight:700; font-size:calc(14.5px * var(--fs)); flex-wrap:wrap;}
+  .health-row input{width:62px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
     color:var(--ink); font:inherit; font-size:calc(15px * var(--fs)); padding:8px 10px; text-align:right;}
   .hist-card{background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:14px; margin-top:12px;}
   .hist-date{font-weight:800; font-size:calc(15.5px * var(--fs)); margin:0 0 6px;}
@@ -228,9 +228,7 @@
 
     <section class="card">
       <h2>🩸 오늘 혈당·혈압</h2>
-      <p class="sub">적으면 바로 저장돼요</p>
-      <div class="health-row"><label>혈당 <input type="number" inputmode="numeric" min="0" id="healthSugar" placeholder="0" aria-label="혈당"> mg/dL</label></div>
-      <div class="health-row"><label>혈압 <input type="number" inputmode="numeric" min="0" id="healthSys" placeholder="최고" aria-label="혈압 최고"> / <input type="number" inputmode="numeric" min="0" id="healthDia" placeholder="최저" aria-label="혈압 최저"> mmHg</label></div>
+      <div class="health-row"><label>혈당 <input type="number" inputmode="numeric" min="0" id="healthSugar" placeholder="0" aria-label="혈당"></label><label>혈압 <input type="number" inputmode="numeric" min="0" id="healthSys" placeholder="최고" aria-label="혈압 최고"> / <input type="number" inputmode="numeric" min="0" id="healthDia" placeholder="최저" aria-label="혈압 최저"></label></div>
       <div id="healthHistory"></div>
     </section>
 
