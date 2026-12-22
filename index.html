@@ -74,25 +74,25 @@
   .meds{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
   .med{
     background:var(--card); border:1.5px solid var(--line); border-radius:20px;
-    padding:16px 14px 14px; display:flex; flex-direction:column; gap:4px;
+    padding:10px 11px 10px; display:flex; flex-direction:column; gap:4px;
   }
   .med.done{border-color:var(--accent); background:var(--soft);}
-  .med .icon{font-size:30px; line-height:1;}
-  .med .name{font-size:calc(19px * var(--fs)); font-weight:800; margin-top:6px; word-break:keep-all;}
+  .med .icon{font-size:20px; line-height:1;}
+  .med .name{font-size:calc(16px * var(--fs)); font-weight:800; margin-top:2px; word-break:keep-all;}
   .med .time{color:var(--sub); font-weight:700; font-size:calc(14px * var(--fs));}
-  .med .desc{color:var(--sub); font-size:calc(13.5px * var(--fs)); word-break:keep-all; min-height:2.7em;}
+  .med .desc{color:var(--sub); font-size:calc(12px * var(--fs)); word-break:keep-all;}
   .badge{
     align-self:flex-start; margin-top:6px; background:var(--warn-bg); color:var(--warn-ink);
     font-size:calc(12.5px * var(--fs)); font-weight:800; border-radius:999px; padding:3px 9px;
   }
   .badge[hidden]{display:block; visibility:hidden;}
   .take{
-    margin-top:auto; padding-top:12px;
+    margin-top:auto; padding-top:7px;
   }
   .take button{
-    width:100%; border:none; border-radius:14px; padding:14px 8px;
+    width:100%; border:none; border-radius:12px; padding:9px 8px;
     background:var(--accent); color:var(--accent-ink);
-    font-size:calc(17px * var(--fs)); font-weight:800;
+    font-size:calc(15px * var(--fs)); font-weight:800;
   }
   .med.done .take button{background:var(--card); color:var(--accent); border:2px solid var(--accent);}
   .take .hint{display:block; text-align:center; margin-top:6px; color:var(--sub); font-size:calc(12px * var(--fs)); font-weight:600;}
